@@ -1,11 +1,11 @@
 local build = require("lde-build")
 
-local sep = string.sub(package.config, 1, 1)
+local sep = "/"
 
 --- hood's opengl backend compiles GLSL itself, so it takes the source text,
 --- while vulkan takes SPIR-V. The runtime picks the module flavor off the same
 --- variable, so a build has to agree with the run.
-local isVulkan = os.getenv("VULKAN") and true or false
+local isVulkan = build:env("VULKAN") and true or false
 
 local escapes = {
 	[34] = '\\"',
