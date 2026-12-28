@@ -184,11 +184,6 @@ enum { STBTT_MACSTYLE_DONTCARE=0, STBTT_MACSTYLE_BOLD=1, STBTT_MACSTYLE_ITALIC=2
 ]]
 
 -- Load the shared library
-local here         = debug.getinfo(1, "S").source:sub(2):match("(.*[/\\])") or ""
-local sep          = string.sub(package.config, 1, 1)
-local libName      = sep == "\\" and "stbtt.dll" or
-	(jit.os == "OSX" and "libstbtt.dylib" or "libstbtt.so")
-
 ---@class stbtt.Fns
 ---@field stbtt_BakeFontBitmap fun(data:ffi.cdata*, offset:integer, pixel_height:number, pixels:ffi.cdata*, pw:integer, ph:integer, first_char:integer, num_chars:integer, chardata:stbtt.ffi.BakedChar): integer
 ---@field stbtt_GetBakedQuad fun(chardata:stbtt.ffi.BakedChar, pw:integer, ph:integer, char_index:integer, xpos:ffi.cdata*, ypos:ffi.cdata*, q:stbtt.ffi.AlignedQuad, opengl_fillrule:integer)
@@ -249,7 +244,7 @@ local libName      = sep == "\\" and "stbtt.dll" or
 ---@field stbtt_FindMatchingFont fun(fontdata:ffi.cdata*, name:ffi.cdata*, flags:integer): integer
 ---@field stbtt_CompareUTF8toUTF16_bigendian fun(s1:ffi.cdata*, len1:integer, s2:ffi.cdata*, len2:integer): integer
 ---@field stbtt_GetFontNameString fun(font:stbtt.ffi.FontInfo, length:ffi.cdata*, platformID:integer, encodingID:integer, languageID:integer, nameID:integer): ffi.cdata*
-local C            = ffi.load(here .. libName)
+local C            = ffi.load(package.searchpath("stbtt-sys.libstbtt", package.cpath) or "stbtt-sys.libstbtt")
 
 local stbtt        = {}
 

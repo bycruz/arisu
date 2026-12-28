@@ -3,7 +3,7 @@ local build = require("lde-build")
 local isWindows = jit.os == "Windows"
 local isMac = jit.os == "OSX"
 
-local libName = isWindows and "stbtt.dll" or (isMac and "libstbtt.dylib" or "libstbtt.so")
+local libName = isWindows and "libstbtt.dll" or (isMac and "libstbtt.dylib" or "libstbtt.so")
 
 -- Download stb_truetype.h
 build:write("stb_truetype.h", build:fetch(
